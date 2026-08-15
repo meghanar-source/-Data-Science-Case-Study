@@ -1,0 +1,81 @@
+%----------------------------------
+\section{Data Analysis}
+\label{sec:Data Analysis}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+%----------------------------------
+%\instructions{Use two machine learning algorithms (e.g., decision trees, kNN, SVM, or neural networks) to gain insights into the data. If you used machine learning in assignments of previous courses (e.g., Practical Data Science), at least one of the machine learning models needs to be different from those you used in previous courses. You can integrate the two datasets before running the machine learning models or you can run the models on each dataset separately.   
+%What insights do the machine learning algorithms give you? Do all data sources give you insights? Are the insights complementary or contradicting? Justify your answers. 
+%Analyse the effectiveness of the models by applying evaluation metrics that are aligned with the case study you chose. Clearly justify the evaluation metrics you used to compare the effectiveness of the models.}
+
+\textbf{Insights from the Two Datasets}
+
+The two datasets were analysed separately because they describe different aspects of customer behaviour and do not contain a suitable common key for a meaningful merge. However, both datasets are relevant to the same business objective: understanding customer behaviour to improve customer retention and customer value.
+
+Dataset 1: Customer Behavior and Purchase Dataset
+
+The first dataset was used to investigate factors associated with customer churn. The Decision Tree identified \textbf{Age} and \textbf{Previous Purchases} as the most important features. This suggests that customer characteristics and previous purchasing behaviour can provide useful information for identifying customers who may be at risk of leaving.
+
+For a business, this insight could support targeted retention strategies. For example, customers showing characteristics associated with churn could be identified earlier and provided with appropriate engagement or retention activities.
+
+Dataset 2: Online Shoppers Purchasing Intention
+
+The second dataset was used to investigate factors associated with whether an online session generated revenue. The Decision Tree identified \textbf{PageValues} as the most important feature, followed by \textbf{Month}, \textbf{ProductRelated\_Duration} and \textbf{BounceRates}. This indicates that customer's interactions with product pages and their behaviour during an online session are strongly associated with successful purchases.
+
+These results can help a business understand what customers do before making a purchase and use this information to make the online shopping experience more effective.
+
+\textbf{Complementary Insights from the Two Datasets}
+
+
+The analysis was carried out separately on the two datasets because they describe different aspects of customer behaviour and do not contain a suitable common key for a meaningful merge.
+
+The findings from the two datasets are therefore complementary rather than contradictory. Dataset 1 provides information about which customer characteristics and previous behaviours are associated with customer retention, while Dataset 2 provides information about which online behaviours are associated with successful purchases. Together, they provide a broader view of customer behaviour. This can help a business understand both who may be at risk of leaving and what behaviours are associated with customers making purchases.
+The overall business problem addressed by the analysis is therefore:
+
+   \textbf{ How can a business use customer and online behaviour data to improve customer value by keeping customers engaged and increasing successful purchases?}
+
+From a Data Scientist perspective, these findings can support customer retention decisions while also helping the business understand customer behaviour during the online purchasing journey. Together, the insights can be used to identify areas where the business can improve customer engagement and increase the successful purchases.
+
+\textbf{Model Effectiveness and Evaluation}
+
+To see how well the models performed in addressing the business problem, accuracy, precision, recall and F1-score were used. Looking at these four measures gives a more complete picture of model performance than accuracy alone. Accuracy shows how many predictions were correct overall, while precision indicates how often the model was correct when it predicted a positive outcome. Recall shows how well the model was able to identify the actual positive cases, and the F1-score provides a balance between precision and recall.
+
+These measures are useful for this analysis because the aim is not simply to achieve a high number of correct predictions, but to identify customer outcomes that can support business decisions. For the churn dataset, recall is particularly important because missing customers who are likely to leave could mean losing an opportunity to take retention action. For the online revenue dataset, both precision and recall are important because the business needs to identify sessions that generate revenue while avoiding too many incorrect predictions.
+
+\begin{table}[H]
+\centering
+\caption{Model Performance Across the Two Datasets}
+\label{tab:model-performance}
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Dataset / Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-score} \\
+\hline
+Customer Behavior and Purchase -- KNN 
+& 92.54\% & 43.35\% & 4.97\% & 8.91\% \\
+
+Customer Behavior and Purchase -- Decision Tree 
+& 94.28\% & 91.75\% & 24.30\% & 38.43\% \\
+
+Online Shoppers Purchasing Intention -- Decision Tree 
+& 86.19\% & 54.05\% & 78.53\% & 64.03\% \\
+
+Online Shoppers Purchasing Intention -- Random Forest 
+& 89.80\% & 73.50\% & 54.45\% & 62.56\% \\
+\hline
+\end{tabular}
+\end{table}
+
+The results show that the Decision Tree worked better than KNN for the Customer Behavior and Purchase Dataset. It performed better across all four measures, with an accuracy of 94.28\% compared with 92.54\% for KNN. However, the recall of the Decision Tree was only 24.30\%, which means that the model still missed a number of customers who actually churned. This shows why looking only at accuracy would not be enough when the goal is to identify customers who may leave.
+
+For the Online Shoppers Purchasing Intention Dataset, the results were a little different. Random Forest gave the higher accuracy and precision, with 89.80\% accuracy and 73.50\% precision. On the other hand, the Decision Tree had a much higher recall of 78.53\% and a slightly better F1-score of 64.03\%. In simple terms, Random Forest was better at being correct when it predicted a revenue-generating session, while the Decision Tree was better at finding more of the sessions that actually generated revenue.
+
+Looking at both datasets, the results show that the better model depends on what the business wants to achieve. For customer retention, the Decision Tree was clearly stronger than KNN across all four measures. For online purchasing behaviour, Random Forest would be a better choice if the business wants more reliable predictions, while the Decision Tree would be useful if the main goal is to identify more potential revenue-generating sessions. This shows that model selection should be based on the business problem, rather than choosing a model simply because it has the highest accuracy.
+
+\textbf{Result}
+
+From my analysis, I would use the two datasets to support different types of customer decisions. For customer retention, I would look at customer characteristics and previous purchasing behaviour to identify customers who may be more likely to leave. This could help the business focus its retention efforts on customers who may need more engagement instead of treating every customer in the same way.
+For online sales, I would focus on the behaviours that were linked to successful purchases, especially PageValues and product-related browsing activity. This could help the business understand how customers interact with the website and identify areas where the online shopping experience could be improved.
+
+
+Overall, I would use the findings from both datasets together rather than relying on just one source of information. One dataset helps answer who may need retention attention, while the other helps explain what customers do before making a purchase. In this way, the analysis can support more targeted customer decisions and help the business improve both retention and online purchasing.
+%No word count needed
